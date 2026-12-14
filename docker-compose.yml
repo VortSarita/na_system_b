@@ -15,3 +15,10 @@ services:
     container_name: na_client_eppy
     ports:
       - "55:80"
+
+  fastapi:
+    build:
+      context: ./fastapi
+      dockerfile: Dockerfile
+    ports:
+      - "1505:8000"
