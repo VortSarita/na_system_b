@@ -19,7 +19,7 @@ services:
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
       - POSTGRES_DB=database
     ports:
-      - "5433:5432"
+      - "1212:5432"
   client:
     build:
       context: ./client
