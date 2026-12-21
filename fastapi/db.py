@@ -75,19 +75,8 @@ async def delete_user(id):
     finally:
         await conn.close()
 
-async def sign_up(username, password):
-    # Check if the username already exists
-    sql = f"""
-    INSET INTO users (username, password)
-    VALUES ('{username}', '{password}')
-    """
-    conn = await asyncpg.connect(POSTGRESQL_URI)
-    try:
-        await conn.execute(sql)
-    finally:
-        await conn.close()
-    async def sign_in():
-        ...
+
+
 
 if __name__ == "__main__":
     import asyncio
