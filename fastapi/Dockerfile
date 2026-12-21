@@ -1,15 +1,11 @@
-FROM python:3.11-slim
+FROM python:3.12-slim
 
-# Copy everything from the current folder into the /fastapi folder in the container
-COPY . /fastapi/
+COPY fastapi/ fastapi/
 
-# Set the working directory
-WORKDIR /fastapi
+WORKDIR /
 
-# Install dependencies
-RUN pip3 install fastapi[standard]
+RUN pip3 install fastapi[standard] asyncpg
 
 EXPOSE 8000
 
-# Run the app
-CMD ["fastapi", "run", "main.py"]
+CMD [ "fastapi", "run", "fastapi/main.py"]
